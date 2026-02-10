@@ -1,0 +1,32 @@
+# Default configuration for RAG evaluation workflow.
+#
+# Override any parameter via CLI flags (see: python scripts/run_evaluation.py --help).
+
+# RAG system
+rag:
+  model: "gpt-4o"
+  top_k: 3
+
+# Evaluation dataset
+dataset:
+  name: "rag_eval_dataset"
+  backend: "local/csv"
+  root_dir: "data"
+
+# Metric configuration
+metric:
+  name: "correctness"
+  type: "discrete"
+  allowed_values:
+    - "pass"
+    - "fail"
+
+# Experiment settings
+experiment:
+  name: null  # auto-generated if null
+  backend: null  # inherits from dataset backend if null
+
+# Logging
+logging:
+  level: "INFO"
+  log_dir: "logs"
